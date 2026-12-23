@@ -57,7 +57,7 @@ public partial class MainWindow : Window
         window.Show(this);
         try
         {
-            window.SetImage(await sheet.RenderLargeAsync(1800));
+            window.SetImage(await sheet.RenderLargeAsync(3200));
         }
         catch (Exception)
         {

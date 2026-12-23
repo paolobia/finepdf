@@ -40,10 +40,20 @@
                           SelectedItem="{Binding SelectedPaperSize}"
                           MinWidth="90" />
                 <StackPanel Orientation="Horizontal" Spacing="2">
-                    <ToggleButton Content="Verticale" IsChecked="{Binding IsPortrait, Mode=TwoWay}"
-                                  ToolTip.Tip="Orientamento verticale (Portrait)" />
-                    <ToggleButton Content="Orizzontale" IsChecked="{Binding IsLandscape, Mode=TwoWay}"
-                                  ToolTip.Tip="Orientamento orizzontale (Landscape)" />
+                    <ToggleButton IsChecked="{Binding IsPortrait, Mode=TwoWay}" Padding="10,6"
+                                  ToolTip.Tip="Verticale (Portrait)">
+                        <Path Width="14" Height="18" Stretch="Uniform" StrokeThickness="1.6"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              Stroke="{Binding $parent[ToggleButton].Foreground}"
+                              Data="M1,1 H9 L13,5 V17 H1 Z M9,1 V5 H13" />
+                    </ToggleButton>
+                    <ToggleButton IsChecked="{Binding IsLandscape, Mode=TwoWay}" Padding="10,6"
+                                  ToolTip.Tip="Orizzontale (Landscape)">
+                        <Path Width="18" Height="14" Stretch="Uniform" StrokeThickness="1.6"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              Stroke="{Binding $parent[ToggleButton].Foreground}"
+                              Data="M1,1 H13 L17,5 V13 H1 Z M13,1 V5 H17" />
+                    </ToggleButton>
                 </StackPanel>
 
                 <TextBlock Text="Adattamento" VerticalAlignment="Center" Margin="8,0,0,0" />
