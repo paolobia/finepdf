@@ -41,6 +41,30 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void OnSheetDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        if (SheetUnder(e.Source as Visual) is not { } sheet)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        var window = new SheetPreviewWindow(sheet.Title, sheet.Caption)
+        {
+            Width = Math.Max(600, Bounds.Width * 0.8),
+            Height = Math.Max(500, Bounds.Height * 0.9),
+        };
+        window.Show(this);
+        try
+        {
+            window.SetImage(await sheet.RenderLargeAsync(1800));
+        }
+        catch (Exception)
+        {
+            window.Close();
+        }
+    }
+
     private void OnSheetPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(SheetList).Properties.IsLeftButtonPressed)

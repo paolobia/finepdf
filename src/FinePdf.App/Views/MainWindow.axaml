@@ -39,9 +39,12 @@
                 <ComboBox ItemsSource="{Binding PaperSizes}"
                           SelectedItem="{Binding SelectedPaperSize}"
                           MinWidth="90" />
-                <ComboBox ItemsSource="{Binding Orientations}"
-                          SelectedItem="{Binding SelectedOrientation}"
-                          MinWidth="110" />
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <ToggleButton Content="Verticale" IsChecked="{Binding IsPortrait, Mode=TwoWay}"
+                                  ToolTip.Tip="Orientamento verticale (Portrait)" />
+                    <ToggleButton Content="Orizzontale" IsChecked="{Binding IsLandscape, Mode=TwoWay}"
+                                  ToolTip.Tip="Orientamento orizzontale (Landscape)" />
+                </StackPanel>
 
                 <TextBlock Text="Adattamento" VerticalAlignment="Center" Margin="8,0,0,0" />
                 <ComboBox ItemsSource="{Binding FitModes}"
@@ -65,7 +68,8 @@
                 <Rectangle Width="1" Margin="4,2" Fill="#33000000" />
                 <Button Content="Salva" Command="{Binding SaveCommand}" />
                 <Button Content="Salva con nome…" Command="{Binding SaveAsCommand}" />
-                <Button Content="Stampa…" Command="{Binding PrintCommand}" />
+                <Button Content="Stampa…" Command="{Binding PrintCommand}" Classes="accent"
+                        FontWeight="SemiBold" Padding="18,6" ToolTip.Tip="Stampa (Ctrl+P)" />
 
                 <Rectangle Width="1" Margin="4,2" Fill="#33000000"
                            IsVisible="{Binding IsPrinterManagerSupported}" />
@@ -175,7 +179,8 @@
                          ItemsSource="{Binding Sheets}"
                          SelectionMode="Multiple"
                          Background="#11000000"
-                         DragDrop.AllowDrop="True">
+                         DragDrop.AllowDrop="True"
+                         DoubleTapped="OnSheetDoubleTapped">
                     <ListBox.Styles>
                         <Style Selector="ListBoxItem" x:DataType="vm:SheetViewModel">
                             <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />

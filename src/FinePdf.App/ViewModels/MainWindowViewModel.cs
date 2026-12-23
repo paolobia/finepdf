@@ -123,13 +123,11 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable
 
     public FolderPaneViewModel PrinterPane { get; }
 
-    public IReadOnlyList<FolderPaneViewModel> Panes => [WorkPane, PrinterPane];
+    public IReadOnlyList<FolderPaneViewModel> Panes => [PrinterPane, WorkPane];
 
     public ObservableCollection<SheetViewModel> Sheets { get; } = [];
 
     public IReadOnlyList<PaperSize> PaperSizes { get; } = PaperSize.Presets;
-
-    public IReadOnlyList<PageOrientation> Orientations { get; } = [PageOrientation.Portrait, PageOrientation.Landscape];
 
     public IReadOnlyList<FitMode> FitModes { get; } = [FitMode.Fit, FitMode.ActualSize, FitMode.Fill];
 
@@ -726,7 +724,26 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable
 
     partial void OnSelectedPaperSizeChanged(PaperSize value) => ApplyPaper();
 
-    partial void OnSelectedOrientationChanged(PageOrientation value) => ApplyPaper();
+    partial void OnSelectedOrientationChanged(PageOrientation value)
+    {
+        OnPropertyChanged(nameof(IsPortrait));
+        OnPropertyChanged(nameof(IsLandscape));
+        ApplyPaper();
+    }
+
+    /// <summary>Two-way helper for the Portrait toggle button (the pressed one cannot be unpressed).</summary>
+    public bool IsPortrait
+    {
+        get => SelectedOrientation == PageOrientation.Portrait;
+        set { if (value) SelectedOrientation = PageOrientation.Portrait; else OnPropertyChanged(); }
+    }
+
+    /// <summary>Two-way helper for the Landscape toggle button.</summary>
+    public bool IsLandscape
+    {
+        get => SelectedOrientation == PageOrientation.Landscape;
+        set { if (value) SelectedOrientation = PageOrientation.Landscape; else OnPropertyChanged(); }
+    }
 
     partial void OnSelectedFitModeChanged(FitMode value)
     {

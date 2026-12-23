@@ -28,7 +28,7 @@ public partial class PrintDialogViewModel : ViewModelBase
     {
         Printers = printers;
         _selectedPrinter = printers.FirstOrDefault(p => p.IsDefault) ?? printers.FirstOrDefault();
-        _selectedDuplex = Duplexes[0];
+        _selectedDuplex = Duplexes[1];
     }
 
     public IReadOnlyList<PrinterInfo> Printers { get; }

@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FinePdf.App.Views.SheetPreviewWindow"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF3A3A3A"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Anteprima foglio">
+    <Grid RowDefinitions="*,Auto">
+        <Image Name="PreviewImage" Grid.Row="0" Margin="12" Stretch="Uniform" />
+        <TextBlock Name="CaptionText" Grid.Row="1" Margin="12,0,12,8" Foreground="#CCFFFFFF"
+                   HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+    </Grid>
+</Window>

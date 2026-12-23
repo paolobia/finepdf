@@ -79,6 +79,13 @@ public partial class SheetViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Renders this sheet alone at a large size, for the full-size single-sheet preview.</summary>
+    public async Task<Bitmap> RenderLargeAsync(int pixelWidth)
+    {
+        byte[] png = await Task.Run(() => _render(Sheet, pixelWidth)).ConfigureAwait(true);
+        return new Bitmap(new MemoryStream(png));
+    }
+
     public Task RefreshAsync(CancellationToken cancellationToken = default) =>
         _lastWidth > 0 ? RenderAsync(_lastWidth, cancellationToken) : Task.CompletedTask;
 
