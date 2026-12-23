@@ -25,14 +25,18 @@ cancellazione, imposizione "N pagine in una" (N-up), rotazione e stampa delle pa
 - **N-up**: seleziona più fogli → *Due / Quattro pagine per foglio*; ordine di riempimento
   per righe o per colonne; oppure *Unisci in un unico foglio*.
 - **Rotazione**: 90° oraria / antioraria / 180° (`Ctrl+←/→`).
+- **Anteprima del singolo foglio**: doppio click su un foglio → finestra con solo quel foglio a
+  grande dimensione; zoom con `Ctrl+rotellina`, `+`/`−`, `0` (adatta), `1` (100%) o bottoni.
 - **Pagina vuota**: dal menu contestuale, eredita formato e orientazione del documento.
 - **Adattamento** (`FitMode`): predefinito di documento + override per foglio
   (adatta / dimensione reale / riempi).
+- **Formato e orientamento** del documento dalla toolbar: due bottoni con icona
+  (Portrait / Landscape), uno solo attivo alla volta.
 - **Margini** di pagina uniformi (mm), applicati a ogni foglio; guida tratteggiata nell'anteprima.
 - **Schiarisci PDF** (casella in toolbar, attiva di default): schiarisce scansioni scure e
   sfondi grigi nella sola anteprima; non tocca il PDF salvato o stampato.
 - **Stampa**: il pannello destro **è** l'anteprima di stampa; dialog interno con stampante,
-  copie, intervallo (`1-3, 5`), fronte/retro e **opzioni avanzate** libere `chiave=valore`
+  copie, intervallo (`1-3, 5`), fronte/retro (default: lato lungo) e **opzioni avanzate** libere `chiave=valore`
   (passate a CUPS come `-o chiave=valore`: `media`, `Resolution`, `ColorModel`, …).
   Linux via CUPS (`lp`/`lpstat`), Windows via GDI.
 - **Undo/redo** completo; avviso *modifiche non salvate* alla chiusura.
